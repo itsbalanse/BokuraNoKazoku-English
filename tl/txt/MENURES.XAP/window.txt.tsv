@@ -284,7 +284,7 @@
 300	<SUB>	"%s"	"@s19%s"
 264	<SUB>	@s19Please name the baby	@s19Name the baby
 183	<SUB>	Choose a Family Album	Pick an Album
-1655	<SUB>	230, 186, left, "@s18Our family's growth"	320, 186, center, "@s18Our family's story,"
+1655	<SUB>	230, 186, left, "@s18Our family's growth"	320, 186, center, "@s18Our family's story，"
 1656	<SUB>	266, 208, left, "@s18and memories in photos."	320, 208, center, "@s18told in photos."
 798	<SUB>	420, 143	404, 143
 799	<SUB>	420, 170	404, 170

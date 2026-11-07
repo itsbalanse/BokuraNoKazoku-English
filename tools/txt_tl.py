@@ -30,6 +30,31 @@ def show(rel, all_lines=False):
             print(f"{i}\t{l}")
 
 
+def aligned(rel, tsv_text=None):
+    """Translated lines of REL indexed like the ORIGINAL file (list index i = line i+1);
+    lines removed with <DEL> are None. Fit passes must compute line numbers from this,
+    never from the built file (which is shorter when lines were deleted)."""
+    lines = read(rel)
+    if tsv_text is None:
+        tsv_text = open(os.path.join(TL, rel + ".tsv"), encoding="utf-8").read()
+    mapping = {}
+    for raw in tsv_text.splitlines():
+        if not raw or raw.startswith("//"):
+            continue
+        num, _, text = raw.partition("	")
+        if text.startswith("<SUB>	"):
+            _, old, new = text.split("	", 2)
+            cur = mapping.get(int(num), lines[int(num) - 1])
+            mapping[int(num)] = cur.replace(old, new, 1)
+        else:
+            mapping[int(num)] = text
+    out = []
+    for i, l in enumerate(lines, 1):
+        t = mapping.get(i, l)
+        out.append(None if t == "<DEL>" else t)
+    return out
+
+
 def apply():
     n_files = 0
     for r, d, fs in os.walk(TL):

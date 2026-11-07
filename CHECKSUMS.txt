@@ -6,13 +6,13 @@ Original ISO (Redump, SCPS-15088 v1.00)
   SHA1  f2a8187457148a66fbbb3841032fe430cb5572d4
 
 Patch
-  BokuraNoKazoku_English.bps (v1.0)
-  CRC32 2144df1c
-  SHA1  e6ca56b9083dab63760e5def28df475c6837af05
+  BokuraNoKazoku_English.bps (v1.1)
+  SHA1  8f0f80739476f2cbb3e28f5a1b3e854879c34374
+  (a BPS file ends with its own CRC32, so the file's CRC32 is always 2144df1c; use SHA1)
 
 Patched ISO
   Bokura no Kazoku (English).iso
   Size  2091941888
-  CRC32 43e9cbf0
-  MD5   8ceac104b72ab0889ba50552345d3a2b
-  SHA1  3c4e5fc0c88f509c07e422f407e81c21cea97e04
+  CRC32 47460369
+  MD5   9534ed1bbd0dce935c41fc2877708ef8
+  SHA1  aa39dd015c284494d35300eb311c34fb5de1203b

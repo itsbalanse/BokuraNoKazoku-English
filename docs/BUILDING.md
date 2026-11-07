@@ -39,6 +39,8 @@ python tools/tex_tl.py all           # UI textures and portrait captions
 python tools/tex_minig.py            # minigame textures
 python tools/events_inject.py        # dialogue -> build/mod/EVENT.XAP
 python tools/lint_codes.py           # sanity check of text control codes
+python tools/validate_mes.py         # every message label present, page counts match the Japanese
+python tools/validate_txt.py         # data/layout files keep their structure
 python tools/build_all.py test.iso   # repack archives and rebuild the ISO
 ```
 

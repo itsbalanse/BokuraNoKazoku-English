@@ -5,6 +5,7 @@ The substitutions are computed against the translated file *without* this block,
 can be re-run after editing SHORT. Run: shorten.py   (then txt_tl.py apply)
 """
 import os, re, sys, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TL = os.path.join(W, "tl", "txt")
@@ -152,7 +153,8 @@ def main():
     subprocess.run([sys.executable, "-P", os.path.join(W, "tools", "txt_tl.py"), "apply"],
                    check=True, capture_output=True)
     for rel, table in PLAN.items():
-        lines = open(os.path.join(MOD, rel), "rb").read().decode("cp932").split("\r\n")
+        from txt_tl import aligned   # original line numbering (built file may be shorter)
+        lines = [l if l is not None else "" for l in aligned(rel)]
         subs = school_rows(lines) if rel == "GAMEDB.XAP/school.txt" else []
         for i, l in enumerate(lines, 1):
             if rel == "GAMEDB.XAP/school.txt" and SCHOOL_ROW.match(l):

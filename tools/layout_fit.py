@@ -22,7 +22,9 @@ WHEEL = "MENURES.XAP/wheel.txt"
 class File:
     def __init__(self, rel):
         self.rel = rel
-        self.lines = open(os.path.join(MOD, rel), "rb").read().decode("cp932").split("\r\n")
+        from txt_tl import aligned
+        # original line numbering (deleted lines become "") so emitted line numbers are right
+        self.lines = [l if l is not None else "" for l in aligned(rel)]
         self.cur = {}          # line -> edited text
         self.out = []
 
@@ -133,7 +135,7 @@ def window(f):
     # --- save/load album picker title, family album intro
     f.sub_in("sysscr16_1", r"Choose a Family Album", "Choose a Family Album", "Pick an Album")
     f.sub_in("memorial", r"comment,\s*230,\s*186", "230, 186, left, \"@s18Our family's growth\"",
-             "320, 186, center, \"@s18Our family's story,\"")
+             "320, 186, center, \"@s18Our family's story，\"")
     f.sub_in("memorial", r"comment,\s*266,\s*208", "266, 208, left, \"@s18and memories in photos.\"",
              "320, 208, center, \"@s18told in photos.\"")
 
@@ -226,16 +228,22 @@ NEWS = "GAMEMES.XAP/gamemes.mes"
 
 def news():
     from textfit import wrap
+    from txt_tl import aligned
     strip(NEWS)
-    subprocess.run([sys.executable, "-P", os.path.join(W, "tools", "txt_tl.py"), "apply"],
-                   check=True, capture_output=True)
-    lines = open(os.path.join(MOD, NEWS), "rb").read().decode("cp932").split("\r\n")
+    # original line numbering: the built file is shorter (multi-line entries were joined with
+    # <DEL>), so its line numbers must never be written back into the tsv
+    lines = [l if l is not None else "" for l in aligned(NEWS)]
     out, bad = [], []
     for i, l in enumerate(lines, 1):
         m = re.match(r"^(\s*)@d0(.*)$", l)
         if not m:
             continue
         body = m.group(2)
+        # $USER$ here is a place name (up to ~280px: "Yumenoshima Tropical Garden"), so it gets
+        # a line of its own
+        if body == "You went to $USER$@nwith $MAIN$.":
+            out.append(f"{i}\t{m.group(1)}@d0You went to@n$USER$@nwith $MAIN$.")
+            continue
         tail = "@n" if body.endswith("@n") else ""
         core = body[:-2] if tail else body
         parts = core.split("@n")

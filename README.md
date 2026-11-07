@@ -51,7 +51,7 @@ python patcher/bps.py BokuraNoKazoku_English.bps "Bokura no Kazoku (Japan).iso" 
 
 **Other tools:** the patch is a standard [BPS](https://www.romhacking.net/documents/746/) file, so Floating IPS or Rom Patcher JS also work.
 
-Expected result: `Bokura no Kazoku (English).iso`, CRC32 `43E9CBF0`, SHA-1 `3c4e5fc0c88f509c07e422f407e81c21cea97e04`.
+Expected result: `Bokura no Kazoku (English).iso`, CRC32 `47460369`, SHA-1 `aa39dd015c284494d35300eb311c34fb5de1203b`.
 
 ## One-click launcher (optional, Windows)
 
