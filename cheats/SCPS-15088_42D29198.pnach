@@ -1,0 +1,88 @@
+gametitle=Bokura no Kazoku: My Family Growing Up in the 21st Century (Japan) [SCPS-15088]
+comment=English translation project cheats - github.com/itsbalanse/BokuraNoKazoku-English
+
+[Coins +500 (press L3+R3)]
+author=BokuraNoKazoku-English
+description=Each press of L3+R3 (click both analog sticks) adds 500 coins.
+// press L3+R3 (click both sticks) once: +500 coins
+patch=1,EE,E0040600,extended,004358D8
+patch=1,EE,E0030000,extended,000FFFF0
+patch=1,EE,30400000,extended,008770BB
+patch=1,EE,000001F4,extended,00000000
+patch=1,EE,000FFFF0,extended,00000001
+patch=1,EE,E0010600,extended,104358D8
+patch=1,EE,000FFFF0,extended,00000000
+
+[Slots: always 777]
+author=BokuraNoKazoku-English
+description=The Spin the Slots minigame lands on 7-7-7 every time.
+// every reel stop is a 7: each spin pays the 777 jackpot on all 5 lines
+patch=1,EE,002A5A48,word,00000000
+patch=1,EE,002A5A4C,word,00000000
+patch=1,EE,002A5A50,word,00000000
+patch=1,EE,002A5A54,word,00000000
+patch=1,EE,002A5A58,word,00000000
+patch=1,EE,002A5A5C,word,00000000
+patch=1,EE,002A5A60,word,00000000
+patch=1,EE,002A5A64,word,00000000
+patch=1,EE,002A5A68,word,00000000
+patch=1,EE,002A5A6C,word,00000000
+patch=1,EE,002A5A70,word,00000000
+patch=1,EE,002A5A74,word,00000000
+patch=1,EE,002A5A78,word,00000000
+patch=1,EE,002A5A7C,word,00000000
+patch=1,EE,002A5A80,word,00000000
+patch=1,EE,002A5A84,word,00000000
+patch=1,EE,002A5A88,word,00000000
+patch=1,EE,002A5A8C,word,00000000
+patch=1,EE,002A5A90,word,00000000
+patch=1,EE,002A5A94,word,00000000
+patch=1,EE,002A5A98,word,00000000
+patch=1,EE,002A5A9C,word,00000000
+patch=1,EE,002A5AA0,word,00000000
+patch=1,EE,002A5AA4,word,00000000
+patch=1,EE,002A5AA8,word,00000000
+patch=1,EE,002A5AAC,word,00000000
+patch=1,EE,002A5AB0,word,00000000
+patch=1,EE,002A5AB4,word,00000000
+patch=1,EE,002A5AB8,word,00000000
+patch=1,EE,002A5ABC,word,00000000
+patch=1,EE,002A5AC0,word,00000000
+patch=1,EE,002A5AC4,word,00000000
+patch=1,EE,002A5AC8,word,00000000
+patch=1,EE,002A5ACC,word,00000000
+patch=1,EE,002A5AD0,word,00000000
+patch=1,EE,002A5AD4,word,00000000
+patch=1,EE,002A5AD8,word,00000000
+patch=1,EE,002A5ADC,word,00000000
+patch=1,EE,002A5AE0,word,00000000
+patch=1,EE,002A5AE4,word,00000000
+patch=1,EE,002A5AE8,word,00000000
+patch=1,EE,002A5AEC,word,00000000
+patch=1,EE,002A5AF0,word,00000000
+patch=1,EE,002A5AF4,word,00000000
+patch=1,EE,002A5AF8,word,00000000
+patch=1,EE,002A5AFC,word,00000000
+patch=1,EE,002A5B00,word,00000000
+patch=1,EE,002A5B04,word,00000000
+patch=1,EE,002A5B08,word,00000000
+patch=1,EE,002A5B0C,word,00000000
+patch=1,EE,002A5B10,word,00000000
+patch=1,EE,002A5B14,word,00000000
+patch=1,EE,002A5B18,word,00000000
+patch=1,EE,002A5B1C,word,00000000
+patch=1,EE,002A5B20,word,00000000
+patch=1,EE,002A5B24,word,00000000
+patch=1,EE,002A5B28,word,00000000
+patch=1,EE,002A5B2C,word,00000000
+patch=1,EE,002A5B30,word,00000000
+patch=1,EE,002A5B34,word,00000000
+
+[Coins: always 9999]
+author=BokuraNoKazoku-English
+description=Keeps your coins at 9,999. Use only one coin cheat at a time.
+// coins stay at 9999
+patch=1,EE,008770BB,byte,0F
+patch=1,EE,008770BC,byte,27
+patch=1,EE,008770BD,byte,00
+patch=1,EE,008770BE,byte,00

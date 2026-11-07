@@ -76,6 +76,10 @@ The kit's PCSX2 settings start the game straight away in fullscreen with keyboar
 
 F11 toggles fullscreen, Esc opens the PCSX2 pause menu, Tab fast-forwards.
 
+## Cheats (optional)
+
+The [`cheats/`](cheats/) folder has a PCSX2 cheat file with three cheats: **+500 coins** each time you press L3+R3, **slot machine always lands on 777**, and **coins always 9,999**. It also has raw codes for real-hardware cheat devices. See [cheats/README.md](cheats/README.md).
+
 ## Notes and known limitations
 
 - Custom names typed on the name screen are limited to 4 letters (a limit of the original game); "Pick from List" offers longer English names.
